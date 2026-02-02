@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Sort</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h4 class="text-center mb-3">
+        Sort by: <span th:text="${field}"></span>
+    </h4>
+
+    <table class="table table-sm table-bordered">
+        <thead class="thead-light">
+        <tr class="text-center">
+            <th style="width: 10%">
+                <a th:href="@{|/product/sort?field=id|}">ID</a>
+            </th>
+            <th>
+                <a th:href="@{|/product/sort?field=name|}">Name</a>
+            </th>
+            <th style="width: 15%">
+                <a th:href="@{|/product/sort?field=price|}">Price</a>
+            </th>
+            <th style="width: 20%">
+                <a th:href="@{|/product/sort?field=createDate|}">Create Date</a>
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td class="text-center" th:text="${item.id}"></td>
+            <td th:text="${item.name}"></td>
+            <td th:text="${item.price}"></td>
+            <td th:text="${item.createDate}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

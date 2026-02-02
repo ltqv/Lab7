@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h4 class="text-center mb-4">Category Management</h4>
+
+    <div th:if="${message != null}" class="alert alert-info text-center" role="alert">
+        <span th:text="${message}"></span>
+    </div>
+
+    <form action="/category/index" method="post" th:object="${item}" class="mb-4">
+
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label">ID</label>
+            <div class="col-sm-6">
+                <input th:field="*{id}"
+                       class="form-control"
+                       th:readonly="${item.id != null and item.id != ''}"
+                       placeholder="Category ID">
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label">Name</label>
+            <div class="col-sm-6">
+                <input th:field="*{name}"
+                       class="form-control"
+                       placeholder="Category Name"
+                       required>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-8 text-center">
+                <button formaction="/category/create" class="btn btn-outline-success mr-2">
+                    Create
+                </button>
+                <button formaction="/category/update" class="btn btn-outline-primary mr-2">
+                    Update
+                </button>
+                <a th:href="@{|/category/delete/*{id}|}"
+                   th:if="${item.id != null and item.id != ''}"
+                   class="btn btn-outline-danger mr-2">
+                    Delete
+                </a>
+                <a href="/category/index" class="btn btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+        </div>
+
+    </form>
+
+    <hr>
+
+    <table class="table table-sm table-bordered">
+        <thead class="thead-light">
+        <tr class="text-center">
+            <th style="width: 20%">ID</th>
+            <th>Name</th>
+            <th style="width: 15%">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td th:text="${item.id}" class="text-center"></td>
+            <td th:text="${item.name}"></td>
+            <td class="text-center">
+                <a th:href="@{|/category/edit/${item.id}|}"
+                   class="btn btn-sm btn-outline-info">
+                    Edit
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

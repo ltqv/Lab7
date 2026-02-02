@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h4 class="text-center mb-3">Product Pagination</h4>
+
+    <table class="table table-sm table-bordered">
+        <thead class="thead-light">
+        <tr class="text-center">
+            <th style="width: 10%">ID</th>
+            <th>Name</th>
+            <th style="width: 15%">Price</th>
+            <th style="width: 20%">Create Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${page.content}">
+            <td class="text-center" th:text="${item.id}"></td>
+            <td th:text="${item.name}"></td>
+            <td th:text="${item.price}"></td>
+            <td th:text="${item.createDate}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item" th:classappend="${page.first ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{|/product/page?p=0|}">First</a>
+            </li>
+
+            <li class="page-item" th:classappend="${page.first ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{|/product/page?p=${page.number - 1}|}">
+                    Previous
+                </a>
+            </li>
+
+            <li class="page-item" th:classappend="${page.last ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{|/product/page?p=${page.number + 1}|}">
+                    Next
+                </a>
+            </li>
+
+            <li class="page-item" th:classappend="${page.last ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{|/product/page?p=${page.totalPages - 1}|}">
+                    Last
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+
+    <div class="text-center text-muted">
+        Page <b>[[${page.number + 1}]]</b> /
+        Total Pages <b>[[${page.totalPages}]]</b>
+    </div>
+
+</div>
+
+</body>
+</html>
